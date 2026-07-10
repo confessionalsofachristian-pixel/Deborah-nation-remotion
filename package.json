@@ -1,0 +1,24 @@
+{
+  "name": "deborah-nation-remotion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deborah Nation cinematic documentary post-production engine built on Remotion.",
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts EpisodeComposition out/episode.mp4",
+    "render:demo": "remotion render src/index.ts EpisodeDemo out/demo.mp4",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.190",
+    "@remotion/google-fonts": "4.0.190",
+    "@remotion/transitions": "4.0.190",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.190"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "typescript": "5.5.4"
+  }
+}
