@@ -1,0 +1,7 @@
+.env
+credentials.json
+voice_log.json
+__pycache__/
+*.pyc
+.venv/
+venv/
