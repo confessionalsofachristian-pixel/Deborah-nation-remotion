@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "ToolSearch",
+      "ListConnectors",
+      "mcp__composio__COMPOSIO_SEARCH_TOOLS"
+    ]
+  }
+}
