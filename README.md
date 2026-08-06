@@ -5,47 +5,50 @@ decision (typography, scripture animation, color grade, motion graphics,
 transitions) lives in reusable, brand-consistent React components — so once
 this is built once, every future episode is a data file, not a rebuild.
 
-## ⚠️ Important: this project has NOT been installed or rendered yet
+## Status
 
-This code was authored in a sandboxed cloud workspace whose network policy
-does **not** currently allow outbound access to the npm registry
-(`registry.npmjs.org`), so `npm install` failed here with a 403 from the
-sandbox's egress filter (not from npm itself). That means:
+The **motion-graphics system is installed, type-checked and rendered** — the
+10-second `AppleMotionDemo` renders to 1920×1080 @ 60fps end to end.
 
-- The code below is hand-written against the real Remotion 4.x API and is
-  believed correct, but it has **not been compiled or rendered** in this
-  session — treat it as a strong first draft, not a verified build.
-- To actually run/render it, do one of:
-  1. **Run it on your own machine** (recommended, fastest): unzip the
-     project, then `npm install && npm start` to open Remotion Studio, or
-     `npm run render:demo` to render the 30-second demo reel straight away.
-  2. **Widen this environment's network policy** to allow
-     `registry.npmjs.org` (Settings → this environment's network egress
-     rules — see https://code.claude.com/docs/en/claude-code-on-the-web),
-     then ask me to install and render here in a follow-up message.
+The **episode engine described below is not in the repo yet.** An earlier
+session documented it but the `src/` files were never committed, and
+`package.json` still has `render` / `render:demo` scripts pointing at
+`EpisodeComposition` and `EpisodeDemo`, which do not exist. Those two commands
+will fail until those compositions are written. `npm start` and
+`npm run render:motion` work today.
 
-## What's in here
+Note that `remotion` was pinned to `4.0.190`, a version that has never existed
+on npm, so `npm install` could not have succeeded. It is now pinned to
+`4.0.506`.
+
+## What's in here now
 
 ```
 src/
-  theme.ts                     Brand palette, fonts, type scale, timing constants
-  components/
-    TitleCard.tsx               Episode-open / chapter-break full card
-    SectionHeading.tsx          Chapter marker + LowerThird (speaker/figure ID)
-    ScriptureVerse.tsx          Sacred, slow-entrance scripture treatment
-    Timeline.tsx                Progressive-reveal historical timeline
-    MapReveal.tsx                Stylised biblical-geography map + marker
-    StatCallout.tsx              Infographic-style key-number callout
-    IconCallout.tsx               Small corner symbolic icon + word motif
-    TransitionWipe.tsx           Restrained chapter-break wipe + cinematic letterbox/vignette
-    ColorGrade.tsx                "Deborah Nation Warm Plum" CSS grade approximation
-  data/
-    sceneSchema.ts                The data contract — one Scene per story beat
-    episodeScenes.sample.json     Example episode data (PLACEHOLDER content)
+  motion/
+    theme.ts                    Palette, type stack, MOTION_FPS
+    springs.ts                  Motion presets, drive(), springKeyframes()
+    curve.ts                    curvedPoint() — arced travel between two points
+    MorphPill.tsx               Rounded rect morphing through a list of steps
+    WordReveal.tsx              Per-word / per-character text entry
+    PressScale.tsx              The button-press dip
+    AppleStage.tsx              Background + global rotation rig
   compositions/
-    EpisodeDemo.tsx               30s demo exercising every component
-    EpisodeComposition.tsx        The engine: renders a full episode from Scene[] data
-  Root.tsx / index.ts             Remotion registration
+    AppleMotionDemo.tsx         Worked example: circle → pill → card → press → pill
+  Root.tsx / index.ts           Remotion registration
+scripts/
+  make-srt.mjs                  Countdown / counter SRT generator
+.claude/skills/apple-motion/    Claude Code skill driving all of the above
+```
+
+## What's still to build
+
+```
+src/
+  components/     TitleCard, SectionHeading, ScriptureVerse, Timeline,
+                  MapReveal, StatCallout, IconCallout, TransitionWipe, ColorGrade
+  data/           sceneSchema.ts + episode scene data
+  compositions/   EpisodeDemo.tsx, EpisodeComposition.tsx
 ```
 
 ## Brand palette — PLACEHOLDER, needs your confirmation
@@ -78,10 +81,30 @@ access is available) then swap the placeholder b-roll `<AbsoluteFill>` in
 `EpisodeComposition.tsx` for real `<OffthreadVideo>` layers pointing at your
 exported rough-cut clips per scene.
 
-## Commands (after `npm install` locally)
+## Commands (after `npm install`)
 
 ```bash
 npm start              # opens Remotion Studio — scrub/preview interactively
-npm run render:demo    # renders the 30s demo reel to out/demo.mp4
-npm run render         # renders the full EpisodeComposition to out/episode.mp4
+npm run typecheck      # tsc --noEmit
+npm run render:motion  # renders AppleMotionDemo to out/apple-motion.mp4   ✅ works
+npm run render:demo    # EpisodeDemo — not built yet
+npm run render         # EpisodeComposition — not built yet
 ```
+
+Remotion downloads its own Chrome on first render. Where that download is
+blocked (CI, offline, restricted egress), point it at an existing browser:
+
+```bash
+CHROME_PATH=/path/to/chrome npm run render:motion
+```
+
+## Numeric overlays
+
+```bash
+node scripts/make-srt.mjs --from 10 --to 1 --out out/countdown.srt
+node scripts/make-srt.mjs --from 1 --to 1000 --interval 0.05 --out out/counting.srt
+```
+
+Import the `.srt` into CapCut via **Text → Local captions** (or drag it onto the
+timeline), style one cue and "apply to all". `--interval` controls seconds per
+number, so fast counters don't need speed-stacking in the editor.
