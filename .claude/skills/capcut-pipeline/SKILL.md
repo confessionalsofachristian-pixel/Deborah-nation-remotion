@@ -45,7 +45,8 @@ re-rendered and re-imported for nothing.
 ## Building the asset
 
 Compositions are React. Use the primitives in `src/motion/` — see the
-`apple-motion` skill for the motion technique and its rules. For an overlay:
+`tcp-ytc-edit-style` skill for the motion technique and its rules. For an
+overlay:
 
 1. Wrap in `<AppleStage transparent rig={false}>`. `transparent` paints no
    background; `rig={false}` drops the global rotation, which is a full-frame
@@ -76,9 +77,10 @@ CapCut's audio waveform view gets cluttered.
 ## Numbers: don't animate them, generate them
 
 For countdowns, counters and percentages use `scripts/make-srt.mjs` rather than
-building a composition — it's covered in the `apple-motion` skill. `--interval`
-sets seconds per number directly, which avoids compounding the clip and stacking
-speed multipliers in the editor to escape the one-second-per-cue default.
+building a composition — it's covered in the `tcp-ytc-edit-style` skill.
+`--interval` sets seconds per number directly, which avoids compounding the clip
+and stacking speed multipliers in the editor to escape the one-second-per-cue
+default.
 
 ## Gotchas
 

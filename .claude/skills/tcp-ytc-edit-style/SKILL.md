@@ -1,14 +1,18 @@
 ---
-name: apple-motion
-description: Build minimal "premium product" motion graphics (Apple-style UI animation) as Remotion components, and generate numeric countdown/counter SRT files for CapCut and other editors. Use when asked for Apple-style motion graphics, UI animation, morphing shape sequences, a product-reveal animation, animated pricing/feature cards, or a countdown or fast-counting number overlay.
+name: tcp-ytc-edit-style
+description: The house motion-graphics style for The Christ Perspective YouTube channel — minimal, premium, Apple-style UI animation built as Remotion components — plus numeric countdown/counter SRT files for CapCut and other editors. Use when asked for the TCP edit style, the channel's house style, an on-brand motion graphic, Apple-style motion graphics, UI animation, morphing shape sequences, a product or title reveal, animated stat/feature cards, or a countdown or fast-counting number overlay.
 ---
 
-# Apple-style motion graphics
+# TCP YouTube channel edit style
 
-This repo builds this style in code rather than by hand in After Effects. The
-payoff is that the motion character is defined once and reused, and a sequence
-is a data structure you can edit, diff and re-render — not a timeline you have
-to rebuild.
+The house motion-graphics language for The Christ Perspective: minimal,
+low-contrast, premium — the visual grammar Apple uses for product UI, applied
+to our titles, callouts and reveals.
+
+It is built in code rather than by hand in After Effects. The payoff is that
+the motion character is defined once and reused across every episode, so the
+channel stays visually consistent without anyone rebuilding a timeline — a
+sequence is a data structure you can edit, diff and re-render.
 
 ## The rules that actually make it look right
 

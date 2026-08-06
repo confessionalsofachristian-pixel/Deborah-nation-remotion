@@ -41,7 +41,7 @@ scripts/
   make-srt.mjs                  Countdown / counter SRT generator
   render-capcut.mjs             CapCut-ready export, incl. verified alpha channel
 .claude/skills/
-  apple-motion/                 The motion technique and its rules
+  tcp-ytc-edit-style/           The TCP house motion style and its rules
   capcut-pipeline/              Getting assets out of here and into an editor
 ```
 
