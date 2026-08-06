@@ -1,9 +1,21 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { AppleMotionDemo } from './compositions/AppleMotionDemo';
+import {
+  AppleMotionDemo,
+  appleMotionDemoDefaults,
+} from './compositions/AppleMotionDemo';
 import { LowerThird, lowerThirdDefaults } from './compositions/LowerThird';
 import { MOTION_FPS } from './motion/theme';
 
+/**
+ * Every composition takes a `brand` prop, so the same piece can be rendered in
+ * any registered brand without a second composition:
+ *
+ *   npm run render:capcut -- LowerThird --format alpha-mov --props '{"brand":"coc"}'
+ *
+ * The named variants below exist only because the Studio sidebar cannot pass
+ * props — they are shortcuts for previewing, not separate designs.
+ */
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -14,6 +26,18 @@ export const RemotionRoot: React.FC = () => {
         fps={MOTION_FPS}
         width={1920}
         height={1080}
+        defaultProps={appleMotionDemoDefaults}
+      />
+
+      {/* Same motion, TCP design system. */}
+      <Composition
+        id="AppleMotionDemoTCP"
+        component={AppleMotionDemo}
+        durationInFrames={MOTION_FPS * 10}
+        fps={MOTION_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ brand: 'tcp' as const }}
       />
 
       {/*

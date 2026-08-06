@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { APPLE_SPRING, Keyframe, springKeyframes } from './springs';
-import { MOTION_THEME } from './theme';
+import { useBrand } from '../brand';
 
 /**
  * Background + the global rotation rig.
@@ -15,9 +15,13 @@ import { MOTION_THEME } from './theme';
  * A degree or less. If you can see it rotating, it is too much. Passing through
  * zero into a negative value in the middle tends to read better than a single
  * one-directional drift.
+ *
+ * The background colour comes from the active brand, so the same stage is a
+ * near-white field for one brand and near-black for another.
  */
 export const AppleStage: React.FC<{
   children: React.ReactNode;
+  /** Overrides the brand's background. Rarely needed. */
   background?: string;
   /** Degrees over time. Defaults to a subtle there-and-back drift. */
   rotation?: Keyframe[];
@@ -30,15 +34,10 @@ export const AppleStage: React.FC<{
    * from it.
    */
   transparent?: boolean;
-}> = ({
-  children,
-  background = MOTION_THEME.colors.background,
-  rotation,
-  rig = true,
-  transparent = false,
-}) => {
+}> = ({ children, background, rotation, rig = true, transparent = false }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const brand = useBrand();
 
   const seconds = durationInFrames / fps;
   const defaultRotation: Keyframe[] = [
@@ -58,7 +57,11 @@ export const AppleStage: React.FC<{
 
   return (
     <AbsoluteFill
-      style={transparent ? undefined : { backgroundColor: background }}
+      style={
+        transparent
+          ? undefined
+          : { backgroundColor: background ?? brand.colors.background }
+      }
     >
       <AbsoluteFill
         style={{

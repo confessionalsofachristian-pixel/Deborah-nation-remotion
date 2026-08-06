@@ -25,8 +25,15 @@ on npm, so `npm install` could not have succeeded. It is now pinned to
 
 ```
 src/
+  brand/
+    types.ts                    The BrandTokens contract
+    index.ts                    Registry, BrandProvider, useBrand()
+    brands/
+      the-christ-perspective.ts Real TCP tokens (mirrors the brand-deck profile)
+      confessions-of-a-christian.ts  PLACEHOLDER — needs real values
+      neutral.ts                Unbranded control palette
   motion/
-    theme.ts                    Palette, type stack, MOTION_FPS
+    theme.ts                    MOTION_FPS (colour/type now live in brand/)
     springs.ts                  Motion presets, drive(), springKeyframes()
     curve.ts                    curvedPoint() — arced travel between two points
     MorphPill.tsx               Rounded rect morphing through a list of steps
@@ -42,8 +49,23 @@ scripts/
   render-capcut.mjs             CapCut-ready export, incl. verified alpha channel
 .claude/skills/
   tcp-ytc-edit-style/           The TCP house motion style and its rules
+  brand-design-system/          Applying any brand's tokens to any style
   capcut-pipeline/              Getting assets out of here and into an editor
 ```
+
+## Brands
+
+Style (how things move) and brand (how things look) are independent, so any
+composition renders in any brand via a prop:
+
+```bash
+npm run render:capcut -- LowerThird --format alpha-mov --props '{"brand":"tcp"}'
+npm run render:capcut -- LowerThird --format alpha-mov --props '{"brand":"coc"}'
+```
+
+`tcp` mirrors the canonical brand-deck profile — dark editorial, ivory text,
+one gold accent held under ~5% of frame. `coc` tokens are **placeholders** and
+need real values. `neutral` is the unbranded control.
 
 ## Exporting for CapCut
 
@@ -73,13 +95,17 @@ src/
   compositions/   EpisodeDemo.tsx, EpisodeComposition.tsx
 ```
 
-## Brand palette — PLACEHOLDER, needs your confirmation
+## Brand palettes
 
-No official hex codes were provided, so `src/theme.ts` proposes a palette
-(deep regal plum, aged gold, ivory, dusky mauve, charcoal ink) inferred from
-the brand brief and the purple tones in your existing thumbnails. Change the
-hex values in `theme.ts` and the whole system updates — nothing else needs
-touching.
+Superseded by `src/brand/` (see **Brands** above). The Christ Perspective now
+carries its real tokens, taken from the canonical `brand-deck` profile rather
+than inferred. Confessions of a Christian is still a placeholder and needs real
+hex values, fonts and accent rules — edit
+`src/brand/brands/confessions-of-a-christian.ts` and the whole system follows.
+
+There is no Deborah Nation brand registered yet. Add one the same way: copy
+`src/brand/brands/neutral.ts`, fill in the tokens, register it in
+`src/brand/index.ts`.
 
 ## How to turn this into your actual 50-minute episode
 

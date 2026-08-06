@@ -5,7 +5,7 @@ import { MorphPill, MorphStep } from '../motion/MorphPill';
 import { WordReveal } from '../motion/WordReveal';
 import { PressScale } from '../motion/PressScale';
 import { APPLE_SPRING, drive, springKeyframes } from '../motion/springs';
-import { MOTION_THEME } from '../motion/theme';
+import { BrandId, BrandProvider, useBrand } from '../brand';
 
 const CENTER = { x: 960, y: 540 };
 
@@ -34,50 +34,52 @@ const BEATS = {
   outro: 6.9,
 } as const;
 
-const { colors, radius, fontFamily } = MOTION_THEME;
-
-const cardSteps: MorphStep[] = [
-  { at: BEATS.appear, x: CENTER.x, y: CENTER.y, width: 0, height: 0, radius: radius.pill },
-  { at: BEATS.settled, x: CENTER.x, y: CENTER.y, width: 240, height: 240, radius: radius.pill },
+const buildCardSteps = (c: ReturnType<typeof useBrand>): MorphStep[] => [
+  { at: BEATS.appear, x: CENTER.x, y: CENTER.y, width: 0, height: 0, radius: c.radius.pill },
+  { at: BEATS.settled, x: CENTER.x, y: CENTER.y, width: 240, height: 240, radius: c.radius.pill },
   // Constrain-proportions off: only the X axis grows, so the button reads as
   // physically shoving the card open.
-  { at: BEATS.widen, x: CENTER.x, y: CENTER.y, width: 1020, height: 240, radius: radius.pill },
-  { at: BEATS.holdA, x: CENTER.x, y: CENTER.y, width: 1020, height: 240, radius: radius.pill },
+  { at: BEATS.widen, x: CENTER.x, y: CENTER.y, width: 1020, height: 240, radius: c.radius.pill },
+  { at: BEATS.holdA, x: CENTER.x, y: CENTER.y, width: 1020, height: 240, radius: c.radius.pill },
   {
     at: BEATS.expand,
     x: CENTER.x,
     y: 500,
     width: 1020,
     height: 560,
-    radius: radius.card,
+    radius: c.radius.card,
     bend: -50,
     config: APPLE_SPRING.glide,
   },
-  { at: BEATS.holdB, x: CENTER.x, y: 500, width: 1020, height: 560, radius: radius.card },
-  { at: BEATS.collapse, x: CENTER.x, y: CENTER.y, width: 520, height: 150, radius: radius.pill },
+  { at: BEATS.holdB, x: CENTER.x, y: 500, width: 1020, height: 560, radius: c.radius.card },
+  { at: BEATS.collapse, x: CENTER.x, y: CENTER.y, width: 520, height: 150, radius: c.radius.pill },
 ];
 
-const buttonSteps: MorphStep[] = [
-  { at: BEATS.appear, x: CENTER.x, y: CENTER.y, width: 0, height: 0, color: colors.accent },
-  { at: BEATS.settled, x: CENTER.x, y: CENTER.y, width: 168, height: 168, color: colors.accent },
-  { at: BEATS.widen, x: 1330, y: CENTER.y, width: 168, height: 168, color: colors.accent },
-  { at: BEATS.holdA, x: 1330, y: CENTER.y, width: 168, height: 168, color: colors.accent },
+const buildButtonSteps = (c: ReturnType<typeof useBrand>): MorphStep[] => [
+  { at: BEATS.appear, x: CENTER.x, y: CENTER.y, width: 0, height: 0, color: c.colors.buttonFill },
+  { at: BEATS.settled, x: CENTER.x, y: CENTER.y, width: 168, height: 168, color: c.colors.buttonFill },
+  { at: BEATS.widen, x: 1330, y: CENTER.y, width: 168, height: 168, color: c.colors.buttonFill },
+  { at: BEATS.holdA, x: 1330, y: CENTER.y, width: 168, height: 168, color: c.colors.buttonFill },
   {
     at: BEATS.expand,
     x: CENTER.x,
     y: 690,
     width: 620,
     height: 132,
-    color: colors.accent,
+    color: c.colors.buttonFill,
     bend: 70,
     config: APPLE_SPRING.glide,
   },
-  { at: BEATS.holdB, x: CENTER.x, y: 690, width: 620, height: 132, color: colors.accent },
-  { at: BEATS.collapse, x: CENTER.x, y: CENTER.y, width: 520, height: 150, color: colors.accent },
+  { at: BEATS.holdB, x: CENTER.x, y: 690, width: 620, height: 132, color: c.colors.buttonFill },
+  { at: BEATS.collapse, x: CENTER.x, y: CENTER.y, width: 520, height: 150, color: c.colors.buttonFill },
 ];
 
 /** A chevron, drawn rather than imported, so the demo has no asset dependency. */
-const Arrow: React.FC<{ opacity: number; scale: number }> = ({ opacity, scale }) => (
+const Arrow: React.FC<{ opacity: number; scale: number; stroke: string }> = ({
+  opacity,
+  scale,
+  stroke,
+}) => (
   <svg
     width={54}
     height={54}
@@ -87,7 +89,7 @@ const Arrow: React.FC<{ opacity: number; scale: number }> = ({ opacity, scale })
     <path
       d="M20 13 L34 27 L20 41"
       fill="none"
-      stroke={colors.onAccent}
+      stroke={stroke}
       strokeWidth={6}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -95,9 +97,12 @@ const Arrow: React.FC<{ opacity: number; scale: number }> = ({ opacity, scale })
   </svg>
 );
 
-export const AppleMotionDemo: React.FC = () => {
+const AppleMotionDemoInner: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const brand = useBrand();
+  const cardSteps = buildCardSteps(brand);
+  const buttonSteps = buildButtonSteps(brand);
 
   // The arrow lags the button by 0.1s — the `.valueAtTime(time - 0.1)` habit.
   const arrowScale = drive({ frame, fps, delayInSeconds: BEATS.appear + 0.1 });
@@ -175,14 +180,18 @@ export const AppleMotionDemo: React.FC = () => {
           stagger={0.04}
           fontSize={56}
           fontWeight={400}
-          color={colors.inkMuted}
+          role="body"
         />
       </AbsoluteFill>
 
       {/* The button, with the press that triggers the final morph. */}
       <PressScale pressAt={BEATS.press}>
         <MorphPill steps={buttonSteps}>
-          <Arrow opacity={arrowOpacity} scale={arrowScale} />
+          <Arrow
+            opacity={arrowOpacity}
+            scale={arrowScale}
+            stroke={brand.colors.buttonInk}
+          />
         </MorphPill>
       </PressScale>
 
@@ -203,7 +212,7 @@ export const AppleMotionDemo: React.FC = () => {
           from="top"
           distance={60}
           fontSize={48}
-          color={colors.onAccent}
+          color={brand.colors.buttonInk}
         />
       </AbsoluteFill>
 
@@ -212,7 +221,6 @@ export const AppleMotionDemo: React.FC = () => {
         style={{
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily,
           pointerEvents: 'none',
         }}
       >
@@ -223,9 +231,19 @@ export const AppleMotionDemo: React.FC = () => {
           from="bottom"
           distance={70}
           fontSize={52}
-          color={colors.onAccent}
+          color={brand.colors.buttonInk}
         />
       </AbsoluteFill>
     </AppleStage>
   );
 };
+
+export type AppleMotionDemoProps = { brand: BrandId };
+
+export const AppleMotionDemo: React.FC<AppleMotionDemoProps> = ({ brand }) => (
+  <BrandProvider brand={brand}>
+    <AppleMotionDemoInner />
+  </BrandProvider>
+);
+
+export const appleMotionDemoDefaults: AppleMotionDemoProps = { brand: 'neutral' };

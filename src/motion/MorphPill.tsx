@@ -7,7 +7,7 @@ import {
 } from 'remotion';
 import { APPLE_SPRING, MotionConfig } from './springs';
 import { curvedPoint } from './curve';
-import { MOTION_THEME } from './theme';
+import { useBrand } from '../brand';
 
 /**
  * One state of the morphing surface. Read a list of these like a timeline: the
@@ -53,6 +53,7 @@ export const MorphPill: React.FC<{
 }> = ({ steps, config = APPLE_SPRING.bounce, children, style }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const brand = useBrand();
 
   if (steps.length === 0) {
     throw new Error('MorphPill needs at least one step');
@@ -93,12 +94,12 @@ export const MorphPill: React.FC<{
   const width = lerp(from.width, to.width, t);
   const height = lerp(from.height, to.height, t);
   const radius = lerp(
-    from.radius ?? MOTION_THEME.radius.pill,
-    to.radius ?? MOTION_THEME.radius.pill,
+    from.radius ?? brand.radius.pill,
+    to.radius ?? brand.radius.pill,
     t
   );
 
-  const fromColor = from.color ?? MOTION_THEME.colors.surface;
+  const fromColor = from.color ?? brand.colors.surface;
   const toColor = to.color ?? fromColor;
   const color =
     fromColor === toColor
