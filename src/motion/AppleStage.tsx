@@ -23,11 +23,19 @@ export const AppleStage: React.FC<{
   rotation?: Keyframe[];
   /** Set false to render the contents without the rotation rig. */
   rig?: boolean;
+  /**
+   * Paint no background at all, so the composition can be rendered with an
+   * alpha channel and laid over footage in an editor. Overlays generally beat
+   * full-frame graphics: you keep the underlying shot instead of cutting away
+   * from it.
+   */
+  transparent?: boolean;
 }> = ({
   children,
   background = MOTION_THEME.colors.background,
   rotation,
   rig = true,
+  transparent = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -49,7 +57,9 @@ export const AppleStage: React.FC<{
     : 0;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: background }}>
+    <AbsoluteFill
+      style={transparent ? undefined : { backgroundColor: background }}
+    >
       <AbsoluteFill
         style={{
           transform: `rotate(${degrees}deg)`,

@@ -35,11 +35,33 @@ src/
     AppleStage.tsx              Background + global rotation rig
   compositions/
     AppleMotionDemo.tsx         Worked example: circle → pill → card → press → pill
+    LowerThird.tsx              Transparent, parameterised speaker ID overlay
   Root.tsx / index.ts           Remotion registration
 scripts/
   make-srt.mjs                  Countdown / counter SRT generator
-.claude/skills/apple-motion/    Claude Code skill driving all of the above
+  render-capcut.mjs             CapCut-ready export, incl. verified alpha channel
+.claude/skills/
+  apple-motion/                 The motion technique and its rules
+  capcut-pipeline/              Getting assets out of here and into an editor
 ```
+
+## Exporting for CapCut
+
+```bash
+npm run render:capcut -- LowerThird --format alpha-mov
+npm run render:capcut -- AppleMotionDemo --format mp4
+npm run render:capcut -- LowerThirdVertical --format alpha-mov \
+  --props '{"name":"Barak","role":"Commander of Israel"}'
+```
+
+Prefer transparent overlays (`alpha-mov`) over full-frame graphics — an overlay
+sits on a track above your footage instead of cutting away from it. The script
+probes the finished file and fails loudly if the alpha channel didn't survive,
+because an opaque "transparent" render looks fine until it's on the timeline.
+
+Verified on Remotion 4.0.506: `alpha-mov` (ProRes 4444) produces real alpha
+(`yuva444p12le`); `alpha-webm` does not with the bundled encoder and is reported
+as a failure rather than shipped silently.
 
 ## What's still to build
 

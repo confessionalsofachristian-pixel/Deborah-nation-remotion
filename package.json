@@ -5,12 +5,13 @@
   "description": "Deborah Nation cinematic documentary post-production engine built on Remotion.",
   "scripts": {
     "start": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts EpisodeComposition out/episode.mp4",
-    "render:demo": "remotion render src/index.ts EpisodeDemo out/demo.mp4",
-    "render:motion": "remotion render src/index.ts AppleMotionDemo out/apple-motion.mp4",
+    "render": "remotion render src/index.ts EpisodeComposition out/episode.mp4 --codec=h264 --image-format=jpeg --pixel-format=yuv420p --crf=16",
+    "render:demo": "remotion render src/index.ts EpisodeDemo out/demo.mp4 --codec=h264 --image-format=jpeg --pixel-format=yuv420p --crf=16",
+    "render:motion": "remotion render src/index.ts AppleMotionDemo out/apple-motion.mp4 --codec=h264 --image-format=jpeg --pixel-format=yuv420p --crf=16",
     "srt": "node scripts/make-srt.mjs",
     "typecheck": "tsc --noEmit",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "render:capcut": "node scripts/render-capcut.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.506",
